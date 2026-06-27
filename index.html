@@ -217,7 +217,38 @@
   <div class="dashboard-grid">
 
       <div class="plot-panel">
-        <h3>① Measured MOS distribution</h3>
+        <h3>① Beta density — P(r ≥ threshold) = shaded area</h3>
+        <div class="plot-controls">
+          <div class="control-group">
+            <label>Sample MOS m <span class="val" id="valSampleMos">3.50</span></label>
+            <input type="range" id="sampleMos" min="1" max="5" step="0.05" value="3.5">
+          </div>
+          <div class="control-group">
+            <label>SOS a ∈ [0, 0.35] <span class="val" id="valA">0.25</span></label>
+            <input type="range" id="sosA" min="0" max="0.35" step="0.01" value="0.25">
+          </div>
+          <div class="control-hint" id="betaGobHint">P(r ≥ 3.5) = — (green shaded area)</div>
+        </div>
+        <div class="plot-canvas"><canvas id="chartRating"></canvas></div>
+      </div>
+
+      <div class="plot-panel">
+        <h3>② GoB mapping — P(r ≥ threshold), monotonic in MOS</h3>
+        <div class="plot-controls">
+          <div class="control-group">
+            <label>GoB threshold (≥) <span class="val" id="valThreshold">3.5</span></label>
+            <select id="gobThreshold">
+              <option value="3.5" selected>3.5</option>
+              <option value="4.0">4.0</option>
+            </select>
+          </div>
+          <div class="control-hint">= precomputed scipy tables (3.5 or 4.0 only); bilinear in MOS × SOS a</div>
+        </div>
+        <div class="plot-canvas"><canvas id="chartGoB"></canvas></div>
+      </div>
+
+      <div class="plot-panel">
+        <h3>③ Measured MOS distribution</h3>
         <div class="plot-controls">
           <div class="control-group">
             <label>Distribution <span class="val" id="valDistType">Truncated normal</span></label>
@@ -239,37 +270,6 @@
           </div>
         </div>
         <div class="plot-canvas"><canvas id="chartMosDist"></canvas></div>
-      </div>
-
-      <div class="plot-panel">
-        <h3>② Beta density — P(r ≥ threshold) = shaded area</h3>
-        <div class="plot-controls">
-          <div class="control-group">
-            <label>Sample MOS m <span class="val" id="valSampleMos">3.50</span></label>
-            <input type="range" id="sampleMos" min="1" max="5" step="0.05" value="3.5">
-          </div>
-          <div class="control-group">
-            <label>SOS a ∈ [0, 0.35] <span class="val" id="valA">0.25</span></label>
-            <input type="range" id="sosA" min="0" max="0.35" step="0.01" value="0.25">
-          </div>
-          <div class="control-hint" id="betaGobHint">P(r ≥ 4.0) = — (green shaded area)</div>
-        </div>
-        <div class="plot-canvas"><canvas id="chartRating"></canvas></div>
-      </div>
-
-      <div class="plot-panel">
-        <h3>③ GoB mapping — P(r ≥ threshold), monotonic in MOS</h3>
-        <div class="plot-controls">
-          <div class="control-group">
-            <label>GoB threshold (≥) <span class="val" id="valThreshold">4.0</span></label>
-            <select id="gobThreshold">
-              <option value="3.5">3.5</option>
-              <option value="4.0" selected>4.0</option>
-            </select>
-          </div>
-          <div class="control-hint">= precomputed scipy tables (3.5 or 4.0 only); bilinear in MOS × SOS a</div>
-        </div>
-        <div class="plot-canvas"><canvas id="chartGoB"></canvas></div>
       </div>
 
       <div class="plot-panel result-cell">
